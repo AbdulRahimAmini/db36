@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Students</h2>
+<input id="name" placeholder="Name">
+<input id="age" placeholder="Age">
+<input type="file" id="photo">
+<button onclick="add()">Add</button>
+<ul id="list"></ul>
+<script>
+const API="/api/students";
+async function load(){
+ const r=await fetch(API);
+ const d=await r.json();
+ list.innerHTML=d.map(x=>`<li>${x.name} (${x.age}) 
+ ${x.photo ? `<img src="/uploads/${x.photo}" width="40">`:""}</li>`).join("");
+}
+async function add(){
+ const form=new FormData();
+ form.append("name",name.value);
+ form.append("age",age.value);
+ form.append("photo",photo.files[0]);
+ await fetch(API,{method:"POST",body:form});
+ load();
+}
+load();
+</script>
+</body>
+</html>
